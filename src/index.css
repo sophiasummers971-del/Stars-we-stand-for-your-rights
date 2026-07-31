@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background: linear-gradient(160deg, #1a1205 0%, #100c03 40%, #0d0a02 100%);
+    min-height: 100vh;
+    color: #d4b87a;
+    font-family: "'EB Garamond'", Georgia, serif;
+  }
+
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  /* Parchment texture overlay on root */
+  #root {
+    position: relative;
+  }
+
+  /* Warm amber radial glow + vignette (dark edges push focus inward) */
+  #root::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 80% 70% at 50% 40%, rgba(150,100,30,0.11) 0%, transparent 65%),
+      radial-gradient(ellipse at 20% 25%, rgba(140,100,40,0.09) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 75%, rgba(100,70,20,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, transparent 55%, rgba(0,0,0,0.65) 100%);
+  }
+
+  /* SVG fractal-noise grain — makes it feel like aged vellum/parchment */
+  #root::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 300px 300px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold rounded transition-all;
+    font-family: "'Cinzel'", Georgia, serif;
+    letter-spacing: 0.08em;
+  }
+
+  .card {
+    background: linear-gradient(135deg, rgba(30,22,10,0.85) 0%, rgba(20,15,5,0.95) 100%);
+    border: 1px solid rgba(210,180,100,0.3);
+    border-radius: 4px;
+    padding: 1.5rem;
+    box-shadow: 0 0 12px rgba(210,180,100,0.08);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-600;
+    background: rgba(10,8,2,0.8);
+    border: 1px solid rgba(210,180,100,0.25);
+    font-family: "'EB Garamond'", Georgia, serif;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus {
+    border-color: rgba(210,180,100,0.6);
+  }
+
+  /* Ancient card variant */
+  .ancient-card {
+    background: linear-gradient(135deg, rgba(30,22,10,0.88) 0%, rgba(18,13,4,0.95) 100%);
+    border: 1px solid rgba(210,180,100,0.28);
+    border-radius: 3px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.5), 0 0 8px rgba(210,180,100,0.06);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .ancient-card:hover {
+    border-color: rgba(210,180,100,0.45);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6), 0 0 14px rgba(210,180,100,0.12);
+  }
+
+  /* Cinzel headings with gold glow */
+  h1, h2 {
+    font-family: "'Cinzel'", Georgia, serif;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 20px rgba(210,180,100,0.28), 0 0 40px rgba(180,130,40,0.12);
+  }
+
+  /* All ancient cards glow */
+  .ancient-card {
+    animation: borderGlow 4s ease-in-out infinite;
+  }
+}
+
+/* ── Extra animations ── */
+
+/* Ornament hedera shimmer */
+@keyframes shimmerOrnament {
+  0%,100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.15); }
+}
+
+/* Card / panel entrance */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-fade-in-up { animation: fadeInUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* Seal outer-ring slow rotation */
+@keyframes sealRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.anim-seal-rotate { animation: sealRotate 28s linear infinite; }
+
+/* Pulsing halo ring around seal */
+@keyframes pulseHalo {
+  0%,100% { transform: scale(1);   opacity: 0.18; }
+  50%      { transform: scale(1.12); opacity: 0.38; }
+}
+.anim-pulse-halo { animation: pulseHalo 3.6s ease-in-out infinite; }
+
+/* Torch flicker — background radial glow */
+@keyframes torchFlicker {
+  0%,100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
+  20%     { opacity: 0.70; transform: translateX(-50%) scale(1.04); }
+  45%     { opacity: 0.48; transform: translateX(-50%) scale(0.97); }
+  65%     { opacity: 0.65; transform: translateX(-50%) scale(1.02); }
+  80%     { opacity: 0.52; transform: translateX(-50%) scale(0.99); }
+}
+.anim-torch { animation: torchFlicker 5s ease-in-out infinite; }
+
+/* Gold shimmer sweep across button */
+@keyframes goldShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.anim-shimmer-btn {
+  background-size: 200% auto;
+  background-image: linear-gradient(90deg, #8a5010 0%, #d4a840 40%, #f0d070 50%, #d4a840 60%, #8a5010 100%);
+  animation: goldShimmer 3s linear infinite;
+}
+
+/* Staggered fade for form rows */
+.anim-row-1 { animation: fadeInUp 0.55s 0.15s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-row-2 { animation: fadeInUp 0.55s 0.28s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-row-3 { animation: fadeInUp 0.55s 0.41s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* Seal inner counter-rotation (keeps S letter upright) */
+@keyframes sealCounterRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+.anim-seal-counter { animation: sealCounterRotate 28s linear infinite; }
+
+/* Nav logo pulse */
+@keyframes logoPulse {
+  0%,100% { box-shadow: 0 0 8px rgba(190,140,40,0.22); }
+  50%     { box-shadow: 0 0 18px rgba(210,160,40,0.48); }
+}
+.anim-logo-pulse { animation: logoPulse 4s ease-in-out infinite; }
+
+/* Scan-line sweep across nav */
+@keyframes scanLine {
+  0%   { left: -100%; opacity: 0.4; }
+  100% { left: 110%;  opacity: 0; }
+}
+.anim-scan-line {
+  position: absolute; top: 0; bottom: 0; width: 60px;
+  background: linear-gradient(to right, transparent, rgba(210,180,100,0.06), transparent);
+  pointer-events: none;
+  animation: scanLine 8s linear infinite;
+}
+
+/* Dust particle animations */
+@keyframes floatDust {
+  0%   { transform: translateY(100vh) translateX(0px) rotate(0deg);   opacity: 0; }
+  8%   { opacity: 0.9; }
+  92%  { opacity: 0.5; }
+  100% { transform: translateY(-10vh) translateX(55px) rotate(360deg); opacity: 0; }
+}
+@keyframes floatDust2 {
+  0%   { transform: translateY(100vh) translateX(0px) rotate(0deg);    opacity: 0; }
+  8%   { opacity: 0.7; }
+  92%  { opacity: 0.35; }
+  100% { transform: translateY(-10vh) translateX(-40px) rotate(-270deg); opacity: 0; }
+}
+@keyframes floatDust3 {
+  0%   { transform: translateY(100vh) translateX(0px);  opacity: 0; }
+  12%  { opacity: 0.6; }
+  88%  { opacity: 0.25; }
+  100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+}
+
+.dust-particle {
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(218,188,118,0.95) 0%, rgba(180,140,70,0.35) 60%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d0902; }
+::-webkit-scrollbar-thumb { background: rgba(210,180,100,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(210,180,100,0.5); }
+
+/* Ancient nav overrides */
+.ancient-nav {
+  background: linear-gradient(to bottom, rgba(12,9,2,0.98), rgba(8,6,1,0.98));
+  border-bottom: 1px solid rgba(210,180,100,0.25);
+  backdrop-filter: blur(8px);
+}
+
+/* Select/option ancient style */
+select {
+  background: rgba(10,8,2,0.9) !important;
+  border: 1px solid rgba(210,180,100,0.25) !important;
+  color: #d4b87a !important;
+}
+select option {
+  background: #1a1108;
+  color: #d4b87a;
+}
+
+/* Ornamental divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(210,180,100,0.4), transparent);
+}
+
+/* Progress bars */
+.ancient-progress {
+  background: rgba(210,180,100,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.ancient-progress-fill {
+  background: linear-gradient(to right, #7a5020, #d4a840);
+  border-radius: 2px;
+}
+
+/* Glow animation for gold borders */
+@keyframes borderGlow {
+  0%,100% { box-shadow: 0 0 6px rgba(210,180,100,0.15); }
+  50%      { box-shadow: 0 0 14px rgba(210,180,100,0.35); }
+}
+.ancient-glow {
+  animation: borderGlow 4s ease-in-out infinite;
+}
+
+/* Status badge styles */
+.badge-sealed   { background: rgba(100,180,80,0.15);  color: #6ac870; border: 1px solid rgba(100,180,80,0.3); }
+.badge-complete { background: rgba(100,180,80,0.15);  color: #6ac870; border: 1px solid rgba(100,180,80,0.3); }
+.badge-researching { background: rgba(210,160,40,0.15); color: #d4a040; border: 1px solid rgba(210,160,40,0.3); }
+.badge-pending  { background: rgba(210,160,40,0.15); color: #d4a040; border: 1px solid rgba(210,160,40,0.3); }
+.badge-cross_checking { background: rgba(100,140,220,0.15); color: #6496dc; border: 1px solid rgba(100,140,220,0.3); }
+.badge-error    { background: rgba(220,80,80,0.15);  color: #dc5050; border: 1px solid rgba(220,80,80,0.3); }
+.badge-failed   { background: rgba(220,80,80,0.15);  color: #dc5050; border: 1px solid rgba(220,80,80,0.3); }
+.badge-waiting  { background: rgba(120,100,60,0.15); color: #9a7a40; border: 1px solid rgba(120,100,60,0.3); }
