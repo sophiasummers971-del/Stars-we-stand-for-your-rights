@@ -21,3 +21,7 @@ npm run dev
 npm run lint
 npm run build
 ```
+
+## Deployment
+
+Cloudflare Workers Builds watches the `main` branch. Pull-request branches create non-production preview versions so changes can be checked before they are merged and deployed to the public Worker.
